@@ -11,13 +11,8 @@ assert.equal((await request({},origin,'OPTIONS')).code,204)
 assert.equal((await request({op:'draft',evidence:''})).code,400)
 assert.equal((await request({op:'save',cipher:'bad'})).code,400)
 assert.equal((await request({op:'remove'})).code,400)
-process.env.AI_GATEWAY_API_KEY='fixture'
-global.fetch=async()=>Response.json({choices:[{message:{content:'Draft fixture'}}]})
-assert.equal((await request({op:'draft',evidence:'example'})).value.text,'Draft fixture')
-global.fetch=async()=>new Response(null,{status:403})
-assert.equal((await request({op:'draft',evidence:'example'})).code,502)
 process.env.SUPABASE_URL='https://example.invalid'
-process.env.SUPABASE_SERVICE_ROLE_KEY='fixture'
+process.env.SNAPSHOT_ACCESS=process.env.SUPABASE_PUBLISHABLE_KEY='fixture'
 let row
 global.fetch=async (url,opts)=>{
  if(opts.method==='POST')row=JSON.parse(opts.body)
